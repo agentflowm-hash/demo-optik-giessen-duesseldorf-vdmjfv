@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Optik Giessen Düsseldorf – Premium Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --primary:#bd0a26;
+  --secondary:#52a7fe;
+  --accent:#00ce1b;
+  --bg:#f9f9f9;
+  --text:#333;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+}
+html{
+  scroll-behavior:smooth;
+}
+a{
+  text-decoration:none;
+  color:inherit;
+}
+img{
+  max-width:100%;
+  display:block;
+}
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+.section{
+  padding:80px 0;
+}
+.section-title{
+  text-align:center;
+  font-size:2.5rem;
+  margin-bottom:40px;
+  color:var(--primary);
+  position:relative;
+}
+.section-title i{
+  position:absolute;
+  left:50%;
+  top:-30px;
+  transform:translateX(-50%);
+  font-size:4rem;
+  color:var(--secondary);
+  opacity:0.2;
+}
+.header{
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(8px);
+  transition:background-color .3s ease;
+  z-index:1000;
+}
+.header.solid{
+  background-color:rgba(189,10,38,0.95);
+}
+.header-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 0;
+}
+.logo{
+  font-weight:700;
+  color:var(--primary);
+  font-size:1.5rem;
+}
+.nav{
+  position:relative;
+}
+.nav-toggle-input{
+  display:none;
+}
+.nav-toggle-label{
+  display:none;
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:1.8rem;
+  cursor:pointer;
+  color:var(--primary);
+  z-index:1001;
+}
+.nav-menu{
+  list-style:none;
+  display:flex;
+  gap:2rem;
+}
+.nav-menu a{
+  font-weight:600;
+  color:var(--primary);
+  transition:color .3s;
+}
+.nav-menu a:hover{
+  color:var(--secondary);
+}
+.nav-menu.show{
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:var(--bg);
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+  padding:1rem 0;
+  border-bottom:1px solid #eee;
+}
+.nav-menu.show a{
+  color:var(--text);
+}
+.hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  background-size:600% 600%;
+  animation:gradientShift 15s ease infinite;
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.hero-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:#fff;
+  max-width:800px;
+  z-index:2;
+}
+.hero-title{
+  font-size:4rem;
+  font-weight:700;
+  text-shadow:0 2px 6px rgba(0,0,0,0.6);
+  margin-bottom:0.5rem;
+}
+.hero-subtitle{
+  font-size:1.25rem;
+  margin-bottom:2rem;
+  opacity:0.9;
+}
+.trust-badges{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.badge{
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:0.75rem 1.5rem;
+  border-radius:12px;
+  font-weight:600;
+  color:#fff;
+  backdrop-filter:blur(8px);
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.floating{
+  animation:float 6s ease-in-out infinite;
+}
+.advantages .cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+  justify-content:center;
+}
+.advantages .card{
+  background:rgba(255,255,255,0.85);
+  padding:2rem;
+  border-radius:16px;
+  width:calc(33.333% - 1rem);
+  text-align:center;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  transition:transform .3s, box-shadow .3s;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.advantages .card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 12px 20px rgba(0,0,0,0.15);
+}
+.advantages .card i{
+  font-size:2.5rem;
+  color:var(--primary);
+  margin-bottom:0.5rem;
+}
+.advantages .card p{
+  font-size:1rem;
+  color:var(--primary);
+}
+.services .service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.service-card{
+  background:var(--primary);
+  border-radius:16px;
+  color:#fff;
+  overflow:hidden;
+  text-align:center;
+  transition:transform .3s, box-shadow .3s;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.service-card:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.2);
+}
+.service-icon{
+  font-size:2rem;
+  background:var(--secondary);
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  margin-bottom:1rem;
+}
+.service-content{
+  padding:1.5rem;
+}
+.service-content h3{
+  margin:0.5rem 0;
+  font-size:1.25rem;
+}
+.service-content p{
+  font-size:0.95rem;
+  opacity:0.9;
+}
+.social-proof .numbers{
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  margin-top:2rem;
+}
+.num{
+  text-align:center;
+}
+.num span{
+  display:block;
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--accent);
+}
+.num small{
+  display:block;
+  font-size:1rem;
+  opacity:0.8;
+  color:var(--text);
+}
+.contact-form{
+  max-width:600px;
+  margin:0 auto;
+  display:grid;
+  gap:1rem;
+}
+.contact-form input{
+  padding:0.9rem 1rem;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-family:inherit;
+}
+.contact-form button{
+  padding:0.9rem 1.5rem;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .3s, transform .2s;
+}
+.contact-form button:hover{
+  background:var(--secondary);
+  transform:translateY(-2px);
+}
+.footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:2rem 0;
+  font-size:0.9rem;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .6s ease-out, transform .6s ease-out;
+}
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+@media (max-width:768px){
+  .advantages .card{
+    width:calc(50% - 1rem);
+  }
+  .hero-title{
+    font-size:3rem;
+  }
+}
+@media (max-width:480px){
+  .nav-toggle-label{
+    display:block;
+  }
+  .nav-menu{
+    flex-direction:column;
+    background:var(--bg);
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:100vh;
+    justify-content:center;
+    display:none;
+  }
+  .nav-menu.show{
+    display:flex;
+  }
+  .hero-title{
+    font-size:2.5rem;
+  }
+  .hero-subtitle{
+    font-size:1rem;
+  }
+  .advantages .card,
+  .service-card{
+    width:100%;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var forms = document.querySelectorAll('form');
+  forms.forEach(function(form) {
+    if (form.querySelector('input[type="email"]') && form.querySelector('textarea')) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var data = {
+          name: fd.get('name') || fd.get('Name') || '',
+          email: fd.get('email') || fd.get('Email') || '',
+          phone: fd.get('phone') || fd.get('telefon') || '',
+          message: fd.get('message') || fd.get('nachricht') || '',
+          firma: 'Optik Giessen Düsseldorf',
+          demo_url: window.location.href
+        };
+        var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (btn) btn.disabled = true;
+        fetch('https://6aa2-31-17-18-172.ngrok-free.app/webhook/kontakt-formular', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          alert(res.success ? 'Danke! Wir melden uns.' : 'Fehler: ' + res.message);
+          if (res.success) form.reset();
+        })
+        .catch(function() { alert('Fehler. Bitte kontakt@agentflowm.de kontaktieren.'); })
+        .finally(function() { if (btn) btn.disabled = false; });
+      });
+    }
+  });
+});
+</script>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">Optik Giessen Düsseldorf</div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle-label"><i class="fas fa-bars"></i></label>
+    <nav class="nav">
+      <ul class="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#advantages">Vorteile</a></li>
+        <li><a href="#services">Leistungen</a></li>
+        <li><a href="#social">Social Proof</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="hero" class="hero reveal">
+  <div class="hero-content">
+    <h1 class="hero-title">Klare Sicht. Premium‑Optik.</h1>
+    <p class="hero-subtitle">Modernste Augenheilkunde in Düsseldorf</p>
+    <div class="trust-badges">
+      <div class="badge">20+ Jahre Erfahrung</div>
+      <div class="badge">Schnelle Terminvereinbarung</div>
+      <div class="badge">Vertrauliche Beratung</div>
+    </div>
+  </div>
+</section>
+
+<section id="advantages" class="section advantages reveal">
+  <h2 class="section-title"><i class="fas fa-check-circle"></i> Warum wir?</h2>
+  <div class="cards">
+    <div class="card"><i class="fas fa-eye"></i><p>Umfassende Augenuntersuchungen</p></div>
+    <div class="card"><i class="fas fa-stopwatch"></i><p>Termine in 24 h</p></div>
+    <div class="card"><i class="fas fa-lock"></i><p>Diskrete Betreuung</p></div>
+  </div>
+</section>
+
+<section id="services" class="section services reveal">
+  <h2 class="section-title"><i class="fas fa-list"></i> Unsere Leistungen</h2>
+  <div class="service-grid">
+    <div class="service-card"><div class="service-icon"><i class="fas fa-eye"></i></div><div class="service-content"><h3>Brillen & Kontaktlinsen</h3><p>Individuell angefertigt für maximalen Komfort.</p></div></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-glasses"></i></div><div class="service-content"><h3>Laser‑Korrektur</h3><p>Sichere Verfahren für klare Sicht ohne Brille.</p></div></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-exam-room"></i></div><div class="service-content"><h3>Seh‑Therapie</h3><p>Modernste Techniken zur Verbesserung Ihrer Sehkraft.</p></div></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-sun"></i></div><div class="service-content"><h3>Sonnenbrillen‑Beratung</h3><p>Trendige Modelle mit UV‑Schutz und persönlicher Passform.</p></div></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-reply-all"></i></div><div class="service-content"><h3>Kind‑Augencheck</h3><p>Sanfte Prüfungen für die kleinsten Augen.</p></div></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><div class="service-content"><h3>Augen‑Notfall</h3><p>Schnelle Hilfe bei plötzlich auftretenden Beschwerden.</p></div></div>
+  </div>
+</section>
+
+<section id="social" class="section social-proof reveal">
+  <h2 class="section-title"><i class="fas fa-users"></i> Vertrauen & Zahlen</h2>
+  <div class="numbers">
+    <div class="num"><span class="count years" data-target="30">0</span><small>Jahre Erfahrung</small></div>
+    <div class="num"><span class="count clients" data-target="500">0</span><small>zufriedene Kunden</small></div>
+    <div class="num"><span class="count projects" data-target="1200">0</span><small>abgeschlossene Projekte</small></div>
+  </div>
+</section>
+
+<section id="contact" class="section contact reveal">
+  <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Jetzt Termin vereinbaren</h2>
+  <form class="contact-form">
+    <input type="text" placeholder="Ihr Name" required>
+    <input type="email" placeholder="E‑Mail-Adresse" required>
+    <input type="tel" placeholder="Telefon (optional)">
+    <button type="submit">Termin buchen</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <p>(c) 2026 Optik Giessen Düsseldorf</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Sticky Header – wird solid, sobald gescrollt wird
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) header.classList.add('solid');
+    else header.classList.remove('solid');
+  });
+
+  // Mobile Menu Toggle (CSS‑only + JS for open/close)
+  const toggle = document.querySelector('.nav-toggle-label');
+  const menu = document.querySelector('.nav-menu');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('nav-open');
+  });
+  // Schließt das Menü beim Klick auf einen Link
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+    });
+  });
+
+  // Scroll‑Reveal‑Animation
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Counter‑Animation für Sozial‑Proof‑Zahlen
+  const counters = document.querySelectorAll('.count');
+  counters.forEach(c => {
+    const target = +c.dataset.target;
+    const animate = (current) => {
+      if (current < target) {
+        c.textContent = Math.min(current + 20, target);
+        requestAnimationFrame(() => animate(current + 20));
+      }
+    };
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) animate(0);
+      });
+    }, {threshold: 0.5});
+    counterObserver.observe(c);
+  });
+});
+</script>
+
+<div id="wz-banner" style="position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#1a365d,#2563eb);color:#fff;padding:20px;text-align:center;z-index:99999;box-shadow:0 -4px 20px rgba(0,0,0,.3);font-family:sans-serif">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px">
+    <div style="flex:1;min-width:280px">
+      <p style="margin:0;font-size:18px;font-weight:600">Gefällt Ihnen diese Demo?</p>
+      <p style="margin:5px 0 0;font-size:14px;opacity:.9">Erstellt von <strong>AgentFlow</strong></p>
+    </div>
+    <div style="display:flex;gap:12px">
+      <a href="mailto:kontakt@agentflowm.de?subject=Interesse%20Webseite%20Optik%20Giessen%20D%C3%BCsseldorf" style="padding:12px 28px;background:#fff;color:#1a365d;text-decoration:none;border-radius:8px;font-weight:600">Kontakt</a>
+      <a href="https://agentflowm.de" target="_blank" style="padding:12px 28px;background:transparent;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;border:2px solid #fff">Mehr</a>
+    </div>
+  </div>
+  <p style="margin:15px 0 0;font-size:12px;opacity:.7">Demo bis 20.2.2026 | kontakt@agentflowm.de</p>
+</div>
+<div style="height:140px"></div>
+</body>
+</html>
